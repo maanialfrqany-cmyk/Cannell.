@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>_cannell Coffee</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Playfair Display', serif;
+  background: #f5efe6;
+  color: #3e2f2b;
+}
+
+body.rtl {
+  direction: rtl;
+}
+
+body.ltr {
+  direction: ltr;
+}
+
+.nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: #f5efe6;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  z-index: 1000;
+}
+
+.nav-left {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.nav b {
+  font-size: 24px;
+  color: #6a4b3a;
+}
+
+.nav-right {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.language-toggle {
+  display: flex;
+  gap: 10px;
+}
+
+.lang-btn {
+  background: none;
+  border: 2px solid #6a4b3a;
+  color: #6a4b3a;
+  padding: 8px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.lang-btn.active {
+  background: #6a4b3a;
+  color: white;
+}
+
+.lang-btn:hover {
+  background: #6a4b3a;
+  color: white;
+}
+
+.cart-icon {
+  position: relative;
+  cursor: pointer;
+  font-size: 24px;
+  color: #6a4b3a;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #d4543f;
+  color: white;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(#f5efe6,#e8dccb);
+  margin-top: 70px;
+}
+
+.hero h1 {
+  font-size: 80px;
+  letter-spacing: 8px;
+  color: #6a4b3a;
+  margin: 0;
+}
+
+.hero p {
+  margin-top: 20px;
+  font-size: 22px;
+  color: #8b6a58;
+}
+
+.btn {
+  margin-top: 40px;
+  background: #6a4b3a;
+  color: white;
+  padding: 18px 40px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-size: 18px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn:hover {
+  background: #8b6a58;
+}
+
+.section {
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.section h2 {
+  font-size: 48px;
+  color: #6a4b3a;
+  margin-bottom: 50px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1400px;
+  margin: auto;
+}
+
+.product-card {
+  background: white;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.product-image {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  background: #f8f3ed;
+}
+
+.product-info {
+  padding: 30px;
+}
+
+.product-name {
+  font-size: 22px;
+  color: #6a4b3a;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.product-description {
+  color: #8b6a58;
+  font-size: 14px;
+  margin-bottom: 20px;
+  min-height: 40px;
+}
+
+.size-selector {
+  margin-bottom: 20px;
+}
+
+.size-label {
+  font-size: 12px;
+  color: #6a4b3a;
+  font-weight: bold;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.size-options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.size-btn {
+  background: #f8f3ed;
+  border: 2px solid #e8dccb;
+  color: #6a4b3a;
+  padding: 8px 15px;
+  border-radius: 15px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.3s;
+}
+
+.size-btn:hover {
+  border-color: #6a4b3a;
+  background: #f5efe6;
+}
+
+.size-btn.active {
+  background: #6a4b3a;
+  color: white;
+  border-color: #6a4b3a;
+}
+
+.price-display {
+  font-size: 24px;
+  color: #d4543f;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.add-to-cart {
+  width: 100%;
+  background: #6a4b3a;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.3s;
+}
+
+.add-to-cart:hover {
+  background: #8b6a58;
+}
+
+.order {
+  background: #6a4b3a;
+  color: white;
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.order h2 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.order-btn {
+  background: white;
+  color: #6a4b3a;
+  padding: 18px 40px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-size: 18px;
+  border: none;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: all 0.3s;
+}
+
+.order-btn:hover {
+  background: #e8dccb;
+}
+
+.footer {
+  background: #5a3f30;
+  color: white;
+  padding: 30px;
+  text-align: center;
+}
+
+.cart-modal {
+  display: none;
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 400px;
+  height: 100vh;
+  background: white;
+  box-shadow: -10px 0 25px rgba(0,0,0,0.1);
+  z-index: 2000;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+body.ltr .cart-modal {
+  left: 0;
+  right: auto;
+  box-shadow: 10px 0 25px rgba(0,0,0,0.1);
+}
+
+.cart-modal.active {
+  display: flex;
+}
+
+.cart-header {
+  background: #6a4b3a;
+  color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-close {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.cart-items {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #e8dccb;
+}
+
+.cart-item-info h4 {
+  color: #6a4b3a;
+  margin-bottom: 5px;
+}
+
+.cart-item-price {
+  color: #d4543f;
+  font-weight: bold;
+}
+
+.cart-item-remove {
+  background: none;
+  border: none;
+  color: #d4543f;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.cart-footer {
+  padding: 20px;
+  border-top: 2px solid #e8dccb;
+  background: #f5efe6;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  font-size: 20px;
+  color: #6a4b3a;
+}
+
+.checkout-btn {
+  width: 100%;
+  background: #6a4b3a;
+  color: white;
+  padding: 15px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.checkout-btn:hover {
+  background: #8b6a58;
+}
+
+.empty-cart {
+  text-align: center;
+  padding: 40px 20px;
+  color: #8b6a58;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 1500;
+}
+
+.overlay.active {
+  display: block;
+}
+
+.payment-modal {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  z-index: 3000;
+  max-width: 500px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.payment-modal.active {
+  display: block;
+}
+
+.payment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #e8dccb;
+  padding-bottom: 20px;
+}
+
+.payment-header h2 {
+  color: #6a4b3a;
+  font-size: 28px;
+}
+
+.payment-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #6a4b3a;
+}
+
+.payment-methods {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.payment-method {
+  background: #f8f3ed;
+  border: 2px solid #e8dccb;
+  padding: 20px;
+  border-radius: 15px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.payment-method:hover {
+  border-color: #6a4b3a;
+  background: #f5efe6;
+}
+
+.payment-method.active {
+  background: #6a4b3a;
+  color: white;
+  border-color: #6a4b3a;
+}
+
+.payment-method i {
+  font-size: 28px;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.payment-method p {
+  font-size: 13px;
+}
+
+.payment-summary {
+  background: #f8f3ed;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  color: #6a4b3a;
+}
+
+.payment-summary p {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.payment-summary .total {
+  font-size: 20px;
+  font-weight: bold;
+  color: #d4543f;
+  border-top: 2px solid #e8dccb;
+  padding-top: 10px;
+}
+
+.payment-form {
+  display: none;
+  margin-bottom: 20px;
+}
+
+.payment-form.active {
+  display: block;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  color: #6a4b3a;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e8dccb;
+  border-radius: 10px;
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #6a4b3a;
+}
+
+.pay-btn {
+  width: 100%;
+  background: #6a4b3a;
+  color: white;
+  padding: 15px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+
+.pay-btn:hover {
+  background: #8b6a58;
+}
+
+.pay-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.error-message {
+  color: #d4543f;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.bank-info {
+  background: #f8f3ed;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  color: #6a4b3a;
+  font-size: 14px;
+}
+
+.bank-info p {
+  margin-bottom: 10px;
+  word-break: break-all;
+}
+
+@media (max-width: 768px) {
+  .cart-modal {
+    width: 100%;
+  }
+  
+  .hero h1 {
+    font-size: 50px;
+  }
+  
+  .section h2 {
+    font-size: 36px;
+  }
+  
+  .payment-modal {
+    width: 95%;
+    padding: 20px;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-methods {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+</style>
+
+</head>
+
+<body class="rtl">
+
+<div class="nav">
+<div class="nav-left">
+  <div><b>_cannell</b></div>
+  <div>Oman Brand</div>
+</div>
+<div class="nav-right">
+  <div class="language-toggle">
+    <button class="lang-btn active" onclick="setLanguage('ar')">  لعربية</button>
+    <button class="lang-btn" onclick="setLanguage('en')">English</button>
+  </div>
+  <div class="cart-icon" onclick="toggleCart()">
+    <i class="fas fa-shopping-cart"></i>
+    <span class="cart-count" id="cartCount">0</span>
+  </div>
+</div>
+</div>
+
+<section class="hero">
+<h1>_cannell</h1>
+<p id="heroSubtitle">Home Bakery</p>
+<button class="btn" onclick="scrollToMenu()" id="exploreBtn">استكشف القائمة</button>
+</section>
+
+<section class="section" id="menu">
+<h2 id="menuTitle">قائمة الحلويات</h2>
+<div class="menu-grid" id="menuGrid">
+</div>
+</section>
+
+<section class="order">
+<h2 id="orderTitle">اطلب الآن</h2>
+<p id="choosePayment">اختر طريقة الدفع المناسبة لك</p>
+<button class="order-btn" onclick="openPaymentModal()" id="startOrderBtn">ابدأ الطلب</button>
+</section>
+
+<div class="footer">
+© 2026 _cannell — Oman
+</div>
+
+<!-- سلة التسوق -->
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+<div class="cart-modal" id="cartModal">
+<div class="cart-header">
+  <h3 id="cartTitle">سلتك</h3>
+  <button class="cart-close" onclick="toggleCart()">✕</button>
+</div>
+<div class="cart-items" id="cartItems">
+  <div class="empty-cart" id="emptyCartText">السلة فارغة</div>
+</div>
+<div class="cart-footer">
+  <div class="cart-total">
+    <span id="totalLabel">الإجمالي:</span>
+    <span id="cartTotal">0 OMR</span>
+  </div>
+  <button class="checkout-btn" onclick="openPaymentModal()" id="completeOrderBtn">إكمال الطلب</button>
+</div>
+</div>
+
+<!-- نافذة الدفع -->
+<div class="overlay" id="paymentOverlay" onclick="closePaymentModal()"></div>
+<div class="payment-modal" id="paymentModal">
+<div class="payment-header">
+  <h2 id="paymentTitle">طرق الدفع</h2>
+  <button class="payment-close" onclick="closePaymentModal()">✕</button>
+</div>
+
+<div class="payment-summary">
+  <p><span id="itemsLabel">عدد المنتجات:</span> <span id="summaryItems">0</span></p>
+  <p class="total"><span id="totalLabel2">الإجمالي:</span> <span id="summaryTotal">0 OMR</span></p>
+</div>
+
+<div class="payment-methods">
+  <div class="payment-method active" onclick="selectPaymentMethod('card')">
+    <i class="fas fa-credit-card"></i>
+    <p id="cardLabel">بطاقة ائتمان</p>
+  </div>
+  <div class="payment-method" onclick="selectPaymentMethod('apple')">
+    <i class="fab fa-apple"></i>
+    <p id="appleLabel">Apple Pay</p>
+  </div>
+  <div class="payment-method" onclick="selectPaymentMethod('bank')">
+    <i class="fas fa-university"></i>
+    <p id="bankLabel">تحويل بنكي</p>
+  </div>
+</div>
+
+<!-- طريقة البطاقة -->
+<div class="payment-form active" id="card-form">
+  <div class="form-group">
+    <label id="nameLabel">اسمك</label>
+    <input type="text" id="card-name" placeholder="أدخل اسمك">
+  </div>
+  <div class="form-group">
+    <label id="emailLabel">البريد الإلكتروني</label>
+    <input type="email" id="card-email" placeholder="example@email.com">
+  </div>
+  <button class="pay-btn" onclick="payViaCard()" id="cardPayBtn">دفع بـ البطاقة</button>
+</div>
+
+<!-- طريقة Apple Pay -->
+<div class="payment-form" id="apple-form">
+  <div class="form-group">
+    <label id="nameLabel2">اسمك</label>
+    <input type="text" id="apple-name" placeholder="أدخل اسمك">
+  </div>
+  <div class="form-group">
+    <label id="emailLabel2">البريد الإلكتروني</label>
+    <input type="email" id="apple-email" placeholder="example@email.com">
+  </div>
+  <button class="pay-btn" onclick="payViaApple()" id="applePayBtn">دفع عبر Apple Pay</button>
+</div>
+
+<!-- طريقة التحويل البنكي -->
+<div class="payment-form" id="bank-form">
+  <div class="bank-info">
+    <h3 id="bankDetailsLabel">بيانات التحويل البنكي</h3>
+    <p><strong id="bankNameLabel">اسم البنك:</strong> بنك مسقط</p>
+    <p><strong id="accountHolderLabel">صاحب الحساب:</strong> _cannell Coffee</p>
+    <p><strong id="accountNumberLabel">رقم الحساب:</strong> 1234567890</p>
+    <p><strong>IBAN:</strong> OM12BKOM0000123456789</p>
+    <p style="margin-top: 15px; border-top: 2px solid #e8dccb; padding-top: 15px;">
+      <strong id="amountRequiredLabel">المبلغ المطلوب:</strong> <span id="bank-amount" style="color: #d4543f; font-size: 16px;">0</span> OMR
+    </p>
+  </div>
+  
+  <div class="form-group">
+    <label id="nameLabel3">اسمك</label>
+    <input type="text" id="bank-name" placeholder="أدخل اسمك">
+  </div>
+  
+  <div class="form-group">
+    <label id="refLabel">رقم المرجع (Reference)</label>
+    <input type="text" id="bank-ref" placeholder="أدخل رقم المرجع من التحويل">
+  </div>
+  
+  <div class="form-group">
+    <label id="emailLabel3">البريد الإلكتروني</label>
+    <input type="email" id="bank-email" placeholder="example@email.com">
+  </div>
+  
+  <button class="pay-btn" onclick="payViaBank()" id="bankPayBtn">تأكيد التحويل</button>
+</div>
+
+</div>
+
+<script>
+const translations = {
+  ar: {
+    heroSubtitle: 'Home Bakery',
+    exploreMenu: 'استكشف القائمة',
+    menuTitle: 'قائمة الحلويات',
+    orderTitle: 'اطلب الآن',
+    choosePayment: 'اختر طريقة الدفع المناسبة لك',
+    startOrder: 'ابدأ الطلب',
+    cartTitle: 'سلتك',
+    emptyCart: 'السلة فارغة',
+    totalLabel: 'الإجمالي:',
+    completeOrder: 'إكمال الطلب',
+    itemsLabel: 'عدد المنتجات:',
+    paymentTitle: 'طرق الدفع',
+    creditCard: 'بطاقة ائتمان',
+    applePay: 'Apple Pay',
+    bankTransfer: 'تحويل بنكي',
+    nameLabel: 'اسمك',
+    emailLabel: 'البريد الإلكتروني',
+    cardPayBtn: 'دفع بـ البطاقة',
+    applePayBtn: 'دفع عبر Apple Pay',
+    bankDetails: 'بيانات التحويل البنكي',
+    bankName: 'اسم البنك:',
+    accountHolder: 'صاحب الحساب:',
+    accountNumber: 'رقم الحساب:',
+    amountRequired: 'المبلغ المطلوب:',
+    refLabel: 'رقم المرجع (Reference)',
+    bankPayBtn: 'تأكيد التحويل',
+    size: 'الحجم',
+    small: 'صغير',
+    medium: 'وسط',
+    large: 'كبير',
+    box: 'صندوق',
+    addToCart: 'إضافة للسلة',
+    quantity: 'الكمية',
+  },
+  en: {
+    heroSubtitle: 'Home Bakery',
+    exploreMenu: 'Explore Menu',
+    menuTitle: 'Desserts Menu',
+    orderTitle: 'Order Now',
+    choosePayment: 'Choose your payment method',
+    startOrder: 'Start Order',
+    cartTitle: 'Your Cart',
+    emptyCart: 'Cart is empty',
+    totalLabel: 'Total:',
+    completeOrder: 'Complete Order',
+    itemsLabel: 'Items:',
+    paymentTitle: 'Payment Methods',
+    creditCard: 'Credit Card',
+    applePay: 'Apple Pay',
+    bankTransfer: 'Bank Transfer',
+    nameLabel: 'Your Name',
+    emailLabel: 'Email',
+    cardPayBtn: 'Pay with Card',
+    applePayBtn: 'Pay with Apple Pay',
+    bankDetails: 'Bank Details',
+    bankName: 'Bank Name:',
+    accountHolder: 'Account Holder:',
+    accountNumber: 'Account Number:',
+    amountRequired: 'Amount Required:',
+    refLabel: 'Reference Number',
+    bankPayBtn: 'Confirm Transfer',
+    size: 'Size',
+    small: 'Small',
+    medium: 'Medium',
+    large: 'Large',
+    box: 'Box',
+    addToCart: 'Add to Cart',
+    quantity: 'Quantity',
+  }
+};
+
+let currentLanguage = 'ar';
+
+function setLanguage(lang) {
+  currentLanguage = lang;
+  document.documentElement.lang = lang;
+  document.body.classList.toggle('rtl', lang === 'ar');
+  document.body.classList.toggle('ltr', lang === 'en');
+  
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  event.target.classList.add('active');
+  
+  updateTranslations();
+  loadMenu();
+}
+
+function updateTranslations() {
+  document.getElementById('heroSubtitle').textContent = translations[currentLanguage].heroSubtitle;
+  document.getElementById('exploreBtn').textContent = translations[currentLanguage].exploreMenu;
+  document.getElementById('menuTitle').textContent = translations[currentLanguage].menuTitle;
+  document.getElementById('orderTitle').textContent = translations[currentLanguage].orderTitle;
+  document.getElementById('choosePayment').textContent = translations[currentLanguage].choosePayment;
+  document.getElementById('startOrderBtn').textContent = translations[currentLanguage].startOrder;
+  document.getElementById('cartTitle').textContent = translations[currentLanguage].cartTitle;
+  document.getElementById('emptyCartText').textContent = translations[currentLanguage].emptyCart;
+  document.getElementById('totalLabel').textContent = translations[currentLanguage].totalLabel;
+  document.getElementById('completeOrderBtn').textContent = translations[currentLanguage].completeOrder;
+  document.getElementById('itemsLabel').textContent = translations[currentLanguage].itemsLabel;
+  document.getElementById('paymentTitle').textContent = translations[currentLanguage].paymentTitle;
+  document.getElementById('cardLabel').textContent = translations[currentLanguage].creditCard;
+  document.getElementById('appleLabel').textContent = translations[currentLanguage].applePay;
+  document.getElementById('bankLabel').textContent = translations[currentLanguage].bankTransfer;
+  document.getElementById('cardPayBtn').textContent = translations[currentLanguage].cardPayBtn;
+  document.getElementById('applePayBtn').textContent = translations[currentLanguage].applePayBtn;
+  document.getElementById('bankPayBtn').textContent = translations[currentLanguage].bankPayBtn;
+}
+
+const productCategories = [
+  {
+    name: { ar: 'Red Velvet', en: 'Red Velvet' },
+    description: { ar: 'كعكة فاخرة بطعم غني', en: 'Luxury cake with rich flavor' },
+    image: 'https://i.imgur.com/JmKFdT1.jpeg',
+    sizes: [
+      { size: 'S', label: { ar: 'صغير', en: 'Small' }, price: 1 },
+      { size: 'M', label: { ar: 'وسط', en: 'Medium' }, price: 8 },
+      { size: 'L', label: { ar: 'كبير', en: 'Large' }, price: 13 }
+    ]
+  },
+  {
+    name: { ar: 'Truffle Mango', en: 'Truffle Mango' },
+    description: { ar: 'حلويات الشوكولاتة مع المانجو', en: 'Chocolate truffles with mango' },
+    image: 'https://i.imgur.com/EWdDMyU.jpeg',
+    sizes: [
+      { size: 'S', label: { ar: 'صغير', en: 'Small' }, price: 1.5 },
+      { size: 'M', label: { ar: 'وسط', en: 'Medium' }, price: 10 },
+      { size: 'L', label: { ar: 'كبير', en: 'Large' }, price: 16 }
+    ]
+  },
+  {
+    name: { ar: 'Chocolate Cake', en: 'Chocolate Cake' },
+    description: { ar: 'كعكة شوكولاتة لذيذة', en: 'Delicious chocolate cake' },
+    image: 'https://i.imgur.com/64JjeLS.jpeg',
+    sizes: [
+      { size: 'S', label: { ar: 'صغير', en: 'Small' }, price: 1 },
+      { size: 'M', label: { ar: 'وسط', en: 'Medium' }, price: 7 },
+      { size: 'L', label: { ar: 'كبير', en: 'Large' }, price: 13 }
+    ]
+  },
+  {
+    name: { ar: 'Brownies Box', en: 'Brownies Box' },
+    description: { ar: 'صندوق براونيز شهي', en: 'Delicious brownies box' },
+    image: 'https://i.imgur.com/gml2W3b.jpeg',
+    sizes: [
+      { size: 'Box', label: { ar: 'صندوق', en: 'Box' }, price: 2 }
+    ]
+  },
+  {
+    name: { ar: 'Cookies Box', en: 'Cookies Box' },
+    description: { ar: 'صندوق كوكيز طازة', en: 'Fresh cookies box' },
+    image: 'https://i.imgur.com/77ck9o3.jpeg',
+    sizes: [
+      { size: 'Box', label: { ar: 'صندوق', en: 'Box' }, price: 1.5 }
+    ]
+  },
+  {
+    name: { ar: 'Cinnamon Rolls Box', en: 'Cinnamon Rolls Box' },
+    description: { ar: 'صندوق سينامون رولز', en: 'Cinnamon rolls box' },
+    image: 'https://i.imgur.com/fH7eRBm.jpeg',
+    sizes: [
+      { size: 'Box', label: { ar: 'صندوق', en: 'Box' }, price: 4 }
+    ]
+  }
+];
+
+let cart = [];
+let selectedSizes = {};
+
+function loadMenu() {
+  const menuGrid = document.getElementById('menuGrid');
+  menuGrid.innerHTML = productCategories.map((product, idx) => {
+    const productName = product.name[currentLanguage];
+    const productDesc = product.description[currentLanguage];
+    
+    return `
+      <div class="product-card">
+        <img src="${product.image}" alt="${productName}" class="product-image">
+        <div class="product-info">
+          <h3 class="product-name">${productName}</h3>
+          <p class="product-description">${productDesc}</p>
+          
+          <div class="size-selector">
+            <label class="size-label">${translations[currentLanguage].size}</label>
+            <div class="size-options">
+              ${product.sizes.map(size => `
+                <button class="size-btn ${size.size === 'S' ? 'active' : ''}" 
+                        onclick="selectSize(${idx}, '${size.size}', ${size.price})">
+                  ${size.label[currentLanguage]} - ${size.price} OMR
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          
+          <div class="price-display">
+            <span id="price-${idx}">${product.sizes[0].price}</span> OMR
+          </div>
+          
+          <button class="add-to-cart" onclick="addToCart(${idx})">
+            ${translations[currentLanguage].addToCart}
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function selectSize(productIdx, size, price) {
+  selectedSizes[productIdx] = { size, price };
+  document.getElementById(`price-${productIdx}`).textContent = price;
+  event.target.parentElement.querySelectorAll('.size-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  event.target.classList.add('active');
+}
+
+function addToCart(productIdx) {
+  const product = productCategories[productIdx];
+  const selectedSize = selectedSizes[productIdx] || product.sizes[0];
+  
+  const cartItem = {
+    id: productIdx,
+    name: product.name[currentLanguage],
+    size: selectedSize.size,
+    price: selectedSize.price,
+    quantity: 1
+  };
+  
+  const existingItem = cart.find(item => item.id === cartItem.id && item.size === cartItem.size);
+  
+  if (existingItem) {
+    existingItem.quantity++;
+  } else {
+    cart.push(cartItem);
+  }
+  
+  updateCart();
+  alert('✅');
+}
+
+function updateCart() {
+  const cartCount = document.getElementById('cartCount');
+  const cartItems = document.getElementById('cartItems');
+  const cartTotal = document.getElementById('cartTotal');
+  
+  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+  cartCount.textContent = totalItems;
+  
+  if (cart.length === 0) {
+    cartItems.innerHTML = `<div class="empty-cart">${translations[currentLanguage].emptyCart}</div>`;
+    cartTotal.textContent = '0 OMR';
+  } else {
+    cartItems.innerHTML = cart.map((item, idx) => `
+      <div class="cart-item">
+        <div class="cart-item-info">
+          <h4>${item.name} (${item.size})</h4>
+          <p>${translations[currentLanguage].quantity}: ${item.quantity}</p>
+        </div>
+        <div class="cart-item-price">${(item.price * item.quantity).toFixed(2)} OMR</div>
+        <button class="cart-item-remove" onclick="removeFromCart(${idx})">🗑️</button>
+      </div>
+    `).join('');
+    
+    const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    cartTotal.textContent = total.toFixed(2) + ' OMR';
+  }
+}
+
+function removeFromCart(idx) {
+  cart.splice(idx, 1);
+  updateCart();
+}
+
+function toggleCart() {
+  document.getElementById('cartModal').classList.toggle('active');
+  document.getElementById('overlay').classList.toggle('active');
+}
+
+function openPaymentModal() {
+  if (cart.length === 0) {
+    alert('❌ السلة فارغة!');
+    return;
+  }
+  
+  const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+  document.getElementById('summaryItems').textContent = totalItems;
+  document.getElementById('summaryTotal').textContent = total.toFixed(2) + ' OMR';
+  document.getElementById('bank-amount').textContent = total.toFixed(2);
+  
+  document.getElementById('paymentModal').classList.add('active');
+  document.getElementById('paymentOverlay').classList.add('active');
+}
+
+function closePaymentModal() {
+  document.getElementById('paymentModal').classList.remove('active');
+  document.getElementById('paymentOverlay').classList.remove('active');
+}
+
+function selectPaymentMethod(method) {
+  document.querySelectorAll('.payment-method').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  event.target.closest('.payment-method').classList.add('active');
+  
+  document.querySelectorAll('.payment-form').forEach(form => {
+    form.classList.remove('active');
+  });
+  document.getElementById(method + '-form').classList.add('active');
+}
+
+function payViaCard() {
+  const name = document.getElementById('card-name').value;
+  const email = document.getElementById('card-email').value;
+  
+  if (!name || !email) {
+    alert('❌ يرجى ملء جميع الحقول');
+    return;
+  }
+  
+  const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  alert(`✅ تم استقبال الطلب!\n\nالاسم: ${name}\nالبريد: ${email}\nالمبلغ: ${total.toFixed(2)} OMR`);
+  
+  cart = [];
+  updateCart();
+  closePaymentModal();
+}
+
+function payViaApple() {
+  const name = document.getElementById('apple-name').value;
+  const email = document.getElementById('apple-email').value;
+  
+  if (!name || !email) {
+    alert('❌ يرجى ملء جميع الحقول');
+    return;
+  }
+  
+  const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  alert(`✅ تم استقبال الطلب!\n\nالاسم: ${name}\nالبريد: ${email}\nالمبلغ: ${total.toFixed(2)} OMR`);
+  
+  cart = [];
+  updateCart();
+  closePaymentModal();
+}
+
+function payViaBank() {
+  const name = document.getElementById('bank-name').value;
+  const ref = document.getElementById('bank-ref').value;
+  const email = document.getElementById('bank-email').value;
+  
+  if (!name || !ref || !email) {
+    alert('❌ يرجى ملء جميع الحقول');
+    return;
+  }
+  
+  const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  alert(`✅ تم تسجيل الطلب!\n\nرقم المرجع: ${ref}\nالمبلغ: ${total.toFixed(2)} OMR\nالبريد: ${email}`);
+  
+  cart = [];
+  updateCart();
+  closePaymentModal();
+}
+
+function scrollToMenu() {
+  document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+}
+
+loadMenu();
+updateTranslations();
+</script>
+
+</body>
+</html>
